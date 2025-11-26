@@ -1,0 +1,51 @@
+{
+  "name": "copilot-genia",
+  "displayName": "Copilot GenIA",
+  "description": "Assistente de Programação usando OpenAI GPT-5.1 via API. Completa código, explica, refatora e gera testes.",
+  "version": "0.0.1",
+  "publisher": "copilot-genia",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["AI", "Programming Languages", "Other"],
+  "activationEvents": [
+    "onCommand:copilotGenIA.chat"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotGenIA.chat",
+        "title": "Copilot GenIA: Ajudar com o código atual"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Configurações do Copilot GenIA",
+      "properties": {
+        "copilotGenIA.apiKey": {
+          "type": "string",
+          "description": "API Key da OpenAI (gpt-5.1). Mantenha este campo seguro.",
+          "default": ""
+        },
+        "copilotGenIA.model": {
+          "type": "string",
+          "description": "Modelo usado pela extensão.",
+          "default": "gpt-5.1"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.0.0"
+  }
+}
